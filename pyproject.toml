@@ -1,0 +1,92 @@
+[project]
+name = "nanoserve"
+version = "0.1.0"
+description = "A small LLM inference engine built from scratch: Llama-style model, paged KV cache, continuous batching, Triton kernels, speculative decoding, quantization, tensor parallel."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Krish" }]
+dependencies = [
+    "numpy>=1.26",
+    "safetensors>=0.4",
+    "huggingface-hub>=0.25",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Pick exactly one torch flavor: `uv sync --extra cpu` (laptop / CI) or `uv sync --extra cu128` (GPU box).
+cpu = ["torch>=2.5"]
+cu128 = ["torch>=2.5", "triton>=3.1"]
+# Reference harness: HF transformers is the oracle for model parity tests.
+hf = ["transformers>=4.45", "accelerate>=1.0", "sentencepiece", "tokenizers>=0.20"]
+# vLLM baseline for benchmarks. Install separately on the GPU box (it pins its own torch):
+#   uv pip install vllm   (in a separate venv is safest, see README)
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-timeout>=2.3",
+    "ruff>=0.7",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+conflicts = [[{ extra = "cpu" }, { extra = "cu128" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cu128" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nanoserve"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "E501",   # long lines are handled by the formatter
+    "E741",   # allow l, I, O as math variable names
+    "RUF001", # unicode in strings (math symbols in docstrings)
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nanoserve"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+timeout = 600
+markers = [
+    "m1: Milestone 1 - model + HF parity",
+    "m2: Milestone 2 - KV cache, paged KV, continuous batching, chunked prefill",
+    "m3: Milestone 3 - Triton kernels",
+    "m4: Milestone 4 - speculative decoding + quantization",
+    "m5: Milestone 5 - tensor parallel",
+    "m6: Milestone 6 - benchmarks + roofline",
+    "gpu: needs a CUDA GPU (skipped otherwise)",
+    "multigpu: needs >= 2 CUDA GPUs",
+    "real_weights: downloads real pretrained weights (set NANOSERVE_REAL_WEIGHTS=1)",
+    "slow: slow test",
+]

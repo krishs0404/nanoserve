@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.env
+# model weights / artifacts
+checkpoints/
+weights/
+*.safetensors
+*.bin
+*.pt
+results/*.json
+!results/.gitkeep
+wandb/
+.DS_Store
