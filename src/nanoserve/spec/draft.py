@@ -31,6 +31,8 @@ def speculative_generate(
     Returns (output token ids, stats dict with at least
     {"num_target_forwards", "num_proposed", "num_accepted"}).
     With temperature 0 the output must equal plain greedy decoding of the target.
+    Proposers: ``NgramProposer.propose`` returns list[int]; ``DraftModelProposer.propose``
+    returns (list[int], probs | None). Handle both (or wrap n-gram as (tokens, None)).
     Count the prefill as one target forward (it yields the first new token);
     each later target forward scores the k drafts + 1 and yields 1..k+1 tokens.
     """

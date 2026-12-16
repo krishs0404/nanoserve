@@ -17,7 +17,9 @@ class Transformer(nn.Module):
         norm: RMSNorm(D)
         lm_head: Linear(D, V, bias=False); when ``config.tie_word_embeddings``
             (Llama 3.2 1B, Qwen2.5 0.5B) it shares its weight with embed_tokens.
-        rope buffers: cos/sin from ``precompute_rope`` (register_buffer, persistent=False)
+        rope buffers: cos/sin from ``precompute_rope`` (register_buffer, persistent=False).
+            Careful: ``model.to(torch.bfloat16)`` casts buffers too; keep cos/sin fp32
+            (e.g. re-cast in forward or override ``_apply``) or bf16 accuracy suffers.
     """
 
     def __init__(self, config: ModelConfig) -> None:

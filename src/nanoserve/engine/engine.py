@@ -11,13 +11,17 @@ from nanoserve.engine.scheduler import SchedulerConfig
 @dataclass
 class EngineConfig:
     scheduler: SchedulerConfig
-    gpu_memory_utilization: float = 0.85  # fraction of free memory for the KV pool
+    # On GPU, size the KV pool from free memory after loading weights and override
+    # scheduler.num_blocks. On CPU (tests) scheduler.num_blocks is used as given.
+    gpu_memory_utilization: float = 0.85
     use_cuda_graphs: bool = False  # stretch: capture decode steps for small batches
     attention_backend: str = "torch"  # "torch" (paged_attention_ref) | "triton" (M3)
 
 
 @dataclass
 class RequestOutput:
+    """token_ids: ALL output tokens so far (cumulative, not a delta)."""
+
     seq_id: int
     token_ids: list[int]
     finished: bool

@@ -95,7 +95,18 @@ class Attention(nn.Module):
 
     Milestone 1: causal attention over the T tokens passed in (no cache).
     Milestone 2: when ``kv_cache`` is given, write this step's K/V into it and
-    attend over everything cached so far (see ``nanoserve.engine.kv_cache``).
+    attend over everything cached so far. ``kv_cache`` is the one hook for both paths;
+    a suggested protocol (yours to change):
+        - ``KVCache``: ``k_all, v_all = kv_cache.update(self.layer_idx, k, v, positions)``,
+          then attend with key j visible to query i iff j <= positions[b, i].
+        - paged engine: the engine passes a per-step context object (e.g. an
+          ``AttentionMetadata`` holding the PagedKVCache, slot_mapping, block_tables,
+          seq_lens, cu_seqlens) and Attention calls something like
+          ``kv_cache.attend(self.layer_idx, q, k, v, positions)``, which writes K/V by
+          slot mapping and runs paged attention (decode) or gather + offset-causal
+          attention (prefill chunks).
+    Read head counts from ``self.num_heads`` / ``self.num_kv_heads`` (set in __init__),
+    not from config: tensor parallel (M5) shrinks them per rank.
 
     Hints:
         - First version: ``torch.nn.functional.scaled_dot_product_attention``

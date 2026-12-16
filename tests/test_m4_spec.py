@@ -18,8 +18,9 @@ def test_ngram_proposer():
     ctx = [1, 2, 3, 4, 5, 6, 9, 9, 1, 2, 3]
     assert p.propose(ctx) == [4, 5, 6]
     assert p.propose([1, 2, 3, 4]) == []  # last token never seen before
-    # continuation shorter than k at the end of context
+    # earlier match whose continuation runs to the end of the context
     assert p.propose([5, 6, 7, 5, 6]) == [7, 5, 6]
+    assert p.propose([7, 8, 9, 8]) == [9, 8]  # continuation shorter than k
     assert len(NgramProposer(k=2).propose(ctx)) <= 2
 
 

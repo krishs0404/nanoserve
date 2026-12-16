@@ -74,8 +74,7 @@ def test_logits_match_hf(tiny_hf):
 
 
 def test_explicit_positions(tiny_llama):
-    """Running the second half with explicit positions (no cache) must give the
-    same logits as slicing a full forward: positions are what RoPE sees."""
+    """Explicit positions=arange(T) equals the default, and positions really reach RoPE."""
     hf, cfg = tiny_llama
     ours = build_ours(hf, cfg)
     ids = torch.randint(0, cfg.vocab_size, (1, 20))
@@ -83,7 +82,9 @@ def test_explicit_positions(tiny_llama):
         full = ours(ids)
         pos = torch.arange(20).unsqueeze(0)
         again = ours(ids, positions=pos)
+        stretched = ours(ids, positions=pos * 2)  # non-uniform change must matter
     torch.testing.assert_close(full, again)
+    assert not torch.allclose(stretched, full)
 
 
 def test_batch_rows_independent(tiny_llama):

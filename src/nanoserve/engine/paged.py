@@ -93,6 +93,8 @@ def paged_attention_ref(
     q: (B, H, Dh); k_cache/v_cache: (num_blocks, block_size, Hkv, Dh) for ONE layer;
     block_tables: (B, max_blocks) int32; seq_lens: (B,) int32 -> out (B, H, Dh)
 
-    This is the oracle for the Triton decode kernel in M3.
+    This is the oracle for the Triton decode kernel in M3. It covers decode only;
+    prefill chunks in a mixed batch need a gather + offset-causal-mask path
+    (query at absolute position p sees keys 0..p) until a varlen kernel exists.
     """
     raise NotImplementedError("M2: paged_attention_ref")

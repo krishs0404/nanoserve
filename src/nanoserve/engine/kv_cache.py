@@ -35,6 +35,11 @@ class KVCache:
         for this layer so far, e.g. (B, Hkv, T_total, Dh)."""
         raise NotImplementedError("M2: KVCache.update")
 
+    def truncate(self, seq_lens: torch.Tensor | list[int]) -> None:
+        """Roll back to ``seq_lens`` cached tokens per sequence (speculative decoding:
+        drop K/V of rejected draft tokens)."""
+        raise NotImplementedError("M4: KVCache.truncate")
+
     @property
     def seq_lens(self) -> torch.Tensor:
         """(B,) number of cached tokens per sequence."""

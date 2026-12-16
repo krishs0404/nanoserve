@@ -60,7 +60,8 @@ def load_hf_state_dict(
 ) -> None:
     """Copy HF tensors into ``model`` in place.
 
-    Must handle: tied embeddings (lm_head.weight missing from the checkpoint),
+    Must handle: tied embeddings (lm_head.weight is missing from safetensors files,
+    but present as an alias of embed_tokens.weight in an in-memory ``hf.state_dict()``),
     dtype/device casting, and (strict) erroring on missing/unexpected params.
     Later (M5) a TP variant shards each tensor along the right dim instead.
     """

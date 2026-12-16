@@ -42,6 +42,8 @@ class RowParallelLinear(nn.Module):
 def shard_model(model: nn.Module, rank: int, world_size: int) -> nn.Module:
     """Convert a full ``Transformer`` (weights loaded) into this rank's TP shard, in place.
 
-    Requires num_heads % W == 0 and num_kv_heads % W == 0.
+    Requires num_heads % W == 0 and num_kv_heads % W == 0. Works only if Attention
+    reads its head counts from module attributes (self.num_heads, self.num_kv_heads),
+    which you divide by W here.
     """
     raise NotImplementedError("M5: shard_model")

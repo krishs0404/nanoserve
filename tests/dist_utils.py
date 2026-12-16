@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import pickle
 import socket
 import traceback
 
@@ -26,7 +27,7 @@ def _worker(rank, world_size, port, fn, args, queue, backend):
 
             torch.cuda.set_device(rank)
         result = fn(rank, world_size, *args)
-        queue.put((rank, "ok", result))
+        queue.put((rank, "ok", pickle.dumps(result)))  # by value: no fd-shared tensors
     except NotImplementedError as e:
         queue.put((rank, "notimpl", str(e)))
     except Exception:
@@ -55,7 +56,7 @@ def run_distributed(fn, world_size: int = 2, *args, backend: str = "gloo", timeo
                 raise NotImplementedError(payload)
             if status == "error":
                 raise RuntimeError(f"rank {rank} failed:\n{payload}")
-            results[rank] = payload
+            results[rank] = pickle.loads(payload)
     finally:
         for p in procs:
             p.join(timeout=10)

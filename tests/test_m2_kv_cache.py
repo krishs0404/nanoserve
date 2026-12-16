@@ -26,6 +26,9 @@ def test_kv_cache_update_and_lens():
     k_all, _ = c.update(0, k1, v1, torch.full((2, 1), 5))
     torch.testing.assert_close(k_all[..., 5:6, :], k1)
     torch.testing.assert_close(k_all[..., :5, :], k)
+    c.update(1, k, v, pos)
+    c.update(1, k1, v1, torch.full((2, 1), 5))
+    assert c.seq_lens.tolist() == [6, 6]  # per sequence, not per update() call
 
 
 def test_prefill_then_decode_logits_match_full_forward(tiny_hf):

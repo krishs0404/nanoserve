@@ -68,6 +68,7 @@ def decode_step_cost(
     Count: weight matmuls (~2 * params * B), attention (QK^T and PV over
     context_len), weight bytes (read once per step, shared by the batch!) and
     KV-cache bytes (per sequence). Ignore norms/activations or justify them.
+    With tied embeddings the (V, D) matrix is stored, and read, once (by lm_head).
     """
     raise NotImplementedError("M6: decode_step_cost")
 

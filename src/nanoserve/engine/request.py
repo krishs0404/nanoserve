@@ -62,7 +62,9 @@ class Sequence:
 
     @property
     def is_prefill(self) -> bool:
-        return self.num_computed_tokens < len(self.prompt_token_ids)
+        """True until only the newest sampled token lacks K/V. After a preemption
+        (num_computed_tokens reset to 0) prompt + outputs are recomputed as prefill."""
+        return not self.output_token_ids or self.num_computed_tokens < self.num_tokens - 1
 
     @property
     def is_finished(self) -> bool:
