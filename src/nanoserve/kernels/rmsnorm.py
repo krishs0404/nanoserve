@@ -1,4 +1,4 @@
-"""Fused RMSNorm (+ residual add) in Triton. YOURS (M3, warm-up).
+"""Fused RMSNorm (+ residual add) in Triton. YOURS (M5, warm-up).
 
 Hints:
     - One program per row; BLOCK_SIZE = next_power_of_2(D); load, square, sum,
@@ -26,11 +26,11 @@ if HAS_TRITON:
 
 def rmsnorm(x: torch.Tensor, weight: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
     """x: (..., D), weight: (D,) -> same shape/dtype as x."""
-    raise NotImplementedError("M3: rmsnorm (Triton)")
+    raise NotImplementedError("M5: rmsnorm (Triton)")
 
 
 def fused_add_rmsnorm(
     x: torch.Tensor, residual: torch.Tensor, weight: torch.Tensor, eps: float = 1e-6
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Returns (rmsnorm(x + residual), x + residual)."""
-    raise NotImplementedError("M3: fused_add_rmsnorm (Triton)")
+    raise NotImplementedError("M5: fused_add_rmsnorm (Triton)")

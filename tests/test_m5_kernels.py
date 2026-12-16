@@ -1,6 +1,6 @@
-"""Milestone 3: Triton kernels vs torch oracles. All GPU-only.
+"""Milestone 5: Triton kernels vs torch oracles. All GPU-only.
 
-Run on the GPU box:  uv run pytest -m m3 -v
+Run on the GPU box:  uv run pytest -m m5 -v
 Then benchmark:      uv run python scripts/bench_kernels.py
 """
 
@@ -12,7 +12,7 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-pytestmark = [pytest.mark.m3, pytest.mark.gpu]
+pytestmark = [pytest.mark.m5, pytest.mark.gpu]
 
 DTYPES = [torch.float16, torch.bfloat16]
 
@@ -73,7 +73,7 @@ def test_flash_attention(B, H, Hkv, T, Dh, causal, dtype, cuda):
 )
 def test_paged_decode_attention(seq_lens, block_size, H, Hkv, Dh, dtype, cuda):
     from nanoserve.kernels.decode_attention import paged_decode_attention
-    from test_m2_paged import make_decode_case
+    from test_m4_paged import make_decode_case
 
     torch.manual_seed(0)
     q, kp, vp, tables, lens, expected = make_decode_case(

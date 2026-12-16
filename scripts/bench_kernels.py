@@ -1,4 +1,4 @@
-"""Kernel microbenchmarks (M3): your Triton kernels vs torch, with achieved GB/s and TFLOP/s.
+"""Kernel microbenchmarks (M5): your Triton kernels vs torch, with achieved GB/s and TFLOP/s.
 
     uv run python scripts/bench_kernels.py --gpu H100-SXM
 

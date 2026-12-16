@@ -1,4 +1,4 @@
-"""Paged decode attention in Triton (flash-decoding). YOURS (M3).
+"""Paged decode attention in Triton (flash-decoding). YOURS (M5).
 
 Decode is one query token per sequence, so a (B, H) grid has too little
 parallelism for long contexts. Split the KV length into partitions:
@@ -34,4 +34,4 @@ def paged_decode_attention(
 ) -> torch.Tensor:
     """q: (B, H, Dh); k/v_cache: (num_blocks, block_size, Hkv, Dh);
     block_tables: (B, max_blocks) int32; seq_lens: (B,) int32 -> (B, H, Dh)."""
-    raise NotImplementedError("M3: paged_decode_attention (Triton)")
+    raise NotImplementedError("M5: paged_decode_attention (Triton)")

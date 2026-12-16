@@ -1,4 +1,4 @@
-"""Milestone 2.1: contiguous KV cache. Cached decoding == naive decoding."""
+"""Milestone 4.1: contiguous KV cache. Cached decoding == naive decoding."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import torch
 
 from helpers import build_ours, random_prompts
 
-pytestmark = pytest.mark.m2
+pytestmark = pytest.mark.m4
 
 
 def test_kv_cache_update_and_lens():

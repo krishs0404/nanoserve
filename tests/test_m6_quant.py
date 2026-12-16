@@ -9,7 +9,7 @@ from torch import nn
 from helpers import build_ours
 from nanoserve.reference.compare import compare_logits
 
-pytestmark = pytest.mark.m4
+pytestmark = pytest.mark.m6
 
 
 @pytest.mark.parametrize("group_size", [None, 32])

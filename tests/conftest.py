@@ -20,11 +20,15 @@ import torch
 
 MILESTONES = {
     "m1": "M1 model + HF parity",
-    "m2": "M2 engine (KV, paging, batching)",
-    "m3": "M3 Triton kernels",
-    "m4": "M4 spec decoding + quant",
-    "m5": "M5 tensor parallel",
-    "m6": "M6 bench + roofline",
+    "m2": "M2 pre-training",
+    "m3": "M3 distributed training (DDP)",
+    "m4": "M4 engine (KV, paging, batching)",
+    "m5": "M5 Triton kernels",
+    "m6": "M6 spec decoding + quant",
+    "m7": "M7 tensor parallel",
+    "m8": "M8 SFT",
+    "m9": "M9 RL (GRPO)",
+    "m10": "M10 bench + writeup",
 }
 
 

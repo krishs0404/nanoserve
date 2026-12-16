@@ -1,4 +1,4 @@
-"""Run a function on N CPU processes with the gloo backend (for M5 tests)."""
+"""Run a function on N CPU processes with the gloo backend (for M7 tests)."""
 
 from __future__ import annotations
 

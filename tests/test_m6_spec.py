@@ -7,7 +7,7 @@ import torch
 
 from helpers import build_ours, hf_greedy, random_prompts
 
-pytestmark = pytest.mark.m4
+pytestmark = pytest.mark.m6
 
 
 def test_ngram_proposer():

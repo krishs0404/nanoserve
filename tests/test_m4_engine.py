@@ -1,4 +1,4 @@
-"""Milestone 2.4: the engine. Continuous batching must not change greedy outputs."""
+"""Milestone 4.4: the engine. Continuous batching must not change greedy outputs."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import torch
 from helpers import build_ours, hf_greedy, random_prompts
 from nanoserve.engine.request import SamplingParams
 
-pytestmark = pytest.mark.m2
+pytestmark = pytest.mark.m4
 
 
 def make_engine(model, **sched_kwargs):

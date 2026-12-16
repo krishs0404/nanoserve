@@ -1,4 +1,4 @@
-"""Verification of draft tokens. YOURS (M4)."""
+"""Verification of draft tokens. YOURS (M6)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ def verify_greedy(draft_tokens: torch.Tensor, target_logits: torch.Tensor) -> li
     then append the target's token at the first mismatch (or the bonus token
     from row k if all accepted). Returns 1..k+1 tokens.
     """
-    raise NotImplementedError("M4: verify_greedy")
+    raise NotImplementedError("M6: verify_greedy")
 
 
 def rejection_sample(
@@ -31,4 +31,4 @@ def rejection_sample(
     The output distribution must equal sampling from the target alone
     (tests check this statistically).
     """
-    raise NotImplementedError("M4: rejection_sample")
+    raise NotImplementedError("M6: rejection_sample")

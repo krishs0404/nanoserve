@@ -31,3 +31,31 @@ def hf_greedy(hf_model, prompt: list[int], max_new_tokens: int) -> list[int]:
         out.append(nxt)
         ids = torch.cat([ids, torch.tensor([[nxt]])], dim=1)
     return out
+
+
+def tiny_model(seed: int = 0, small_init: bool = False, **overrides):
+    """A fresh (random-init) nanoserve Transformer with the "tiny" training preset (fp32, CPU).
+
+    ``small_init``: re-draw every matrix from N(0, 0.02) so the initial policy is close to
+    uniform no matter how your Transformer initializes itself (RL tests need sampling noise).
+    """
+    from nanoserve.model.transformer import Transformer
+    from nanoserve.train.configs import model_config
+
+    torch.manual_seed(seed)
+    model = Transformer(model_config("tiny", **overrides))
+    if small_init:
+        with torch.no_grad():
+            for p in model.parameters():
+                if p.ndim >= 2:
+                    p.normal_(0, 0.02)
+    return model
+
+
+def params_close(a, b, atol=1e-6, rtol=1e-5) -> None:
+    sa, sb = dict(a.named_parameters()), dict(b.named_parameters())
+    assert sa.keys() == sb.keys()
+    for k in sa:
+        torch.testing.assert_close(
+            sa[k], sb[k], atol=atol, rtol=rtol, msg=lambda m, k=k: f"{k}: {m}"
+        )

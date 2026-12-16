@@ -1,4 +1,4 @@
-"""Milestone 6: roofline math. Do these on paper first, then make the code agree."""
+"""Milestone 10: roofline math. Do these on paper first, then make the code agree."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import pytest
 from nanoserve.bench.roofline import GPUS
 from nanoserve.config import ModelConfig
 
-pytestmark = pytest.mark.m6
+pytestmark = pytest.mark.m10
 
 LLAMA_1B = ModelConfig(
     vocab_size=128256, hidden_size=2048, intermediate_size=8192, num_layers=16,

@@ -1,4 +1,4 @@
-"""Step 3 of M2: continuous batching scheduler with chunked prefill. YOURS."""
+"""Step 3 of M4: continuous batching scheduler with chunked prefill. YOURS."""
 
 from __future__ import annotations
 
@@ -56,19 +56,19 @@ class Scheduler:
     """
 
     def __init__(self, config: SchedulerConfig, allocator: BlockAllocator | None = None) -> None:
-        raise NotImplementedError("M2: Scheduler.__init__")
+        raise NotImplementedError("M4: Scheduler.__init__")
 
     def add(self, seq: Sequence) -> None:
-        raise NotImplementedError("M2: Scheduler.add")
+        raise NotImplementedError("M4: Scheduler.add")
 
     def schedule(self) -> SchedulerOutput:
-        raise NotImplementedError("M2: Scheduler.schedule")
+        raise NotImplementedError("M4: Scheduler.schedule")
 
     def update(self, output: SchedulerOutput, sampled: dict[int, int]) -> list[Sequence]:
         """Advance num_computed_tokens, append sampled tokens (seq_id -> token) for
         sequences that finished prefill or decoded, mark finished (EOS / length),
         free their blocks. Returns sequences finished this step."""
-        raise NotImplementedError("M2: Scheduler.update")
+        raise NotImplementedError("M4: Scheduler.update")
 
     def has_unfinished(self) -> bool:
         raise NotImplementedError

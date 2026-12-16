@@ -1,4 +1,4 @@
-"""Step 4 of M2: the engine loop. YOURS."""
+"""Step 4 of M4: the engine loop. YOURS."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ class EngineConfig:
     # scheduler.num_blocks. On CPU (tests) scheduler.num_blocks is used as given.
     gpu_memory_utilization: float = 0.85
     use_cuda_graphs: bool = False  # stretch: capture decode steps for small batches
-    attention_backend: str = "torch"  # "torch" (paged_attention_ref) | "triton" (M3)
+    attention_backend: str = "torch"  # "torch" (paged_attention_ref) | "triton" (M5)
 
 
 @dataclass
@@ -44,19 +44,19 @@ class LLMEngine:
     """
 
     def __init__(self, model, config: EngineConfig, tokenizer=None) -> None:
-        raise NotImplementedError("M2: LLMEngine.__init__")
+        raise NotImplementedError("M4: LLMEngine.__init__")
 
     def add_request(self, prompt_token_ids: list[int], params: SamplingParams | None = None) -> int:
-        raise NotImplementedError("M2: LLMEngine.add_request")
+        raise NotImplementedError("M4: LLMEngine.add_request")
 
     def step(self) -> list[RequestOutput]:
-        raise NotImplementedError("M2: LLMEngine.step")
+        raise NotImplementedError("M4: LLMEngine.step")
 
     def generate(
         self, prompts: list[list[int]], params: SamplingParams | list[SamplingParams] | None = None
     ) -> list[list[int]]:
         """Blocking helper: add all, step until done, return output token ids in input order."""
-        raise NotImplementedError("M2: LLMEngine.generate")
+        raise NotImplementedError("M4: LLMEngine.generate")
 
     def _finished(self) -> list[Sequence]:
         raise NotImplementedError

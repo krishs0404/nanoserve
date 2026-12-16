@@ -1,7 +1,7 @@
 [project]
 name = "nanoserve"
 version = "0.1.0"
-description = "A small LLM inference engine built from scratch: Llama-style model, paged KV cache, continuous batching, Triton kernels, speculative decoding, quantization, tensor parallel."
+description = "A small LLM stack built from scratch: Llama-style model, pre-training with own DDP, an inference engine (paged KV, continuous batching, Triton kernels, speculative decoding, quantization, tensor parallel), SFT and GRPO."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -19,6 +19,8 @@ cpu = ["torch>=2.5"]
 cu128 = ["torch>=2.5", "triton>=3.1"]
 # Reference harness: HF transformers is the oracle for model parity tests.
 hf = ["transformers>=4.45", "accelerate>=1.0", "sentencepiece", "tokenizers>=0.20"]
+# Pre-/post-training data + plots: `uv sync --extra cpu --extra hf --extra train`
+train = ["datasets>=3.0", "matplotlib>=3.8"]
 # vLLM baseline for benchmarks. Install separately on the GPU box (it pins its own torch):
 #   uv pip install vllm   (in a separate venv is safest, see README)
 
@@ -80,11 +82,15 @@ addopts = "-ra --strict-markers"
 timeout = 600
 markers = [
     "m1: Milestone 1 - model + HF parity",
-    "m2: Milestone 2 - KV cache, paged KV, continuous batching, chunked prefill",
-    "m3: Milestone 3 - Triton kernels",
-    "m4: Milestone 4 - speculative decoding + quantization",
-    "m5: Milestone 5 - tensor parallel",
-    "m6: Milestone 6 - benchmarks + roofline",
+    "m2: Milestone 2 - pre-training (data, AdamW, LR schedule, bf16, grad accum, checkpoints)",
+    "m3: Milestone 3 - distributed training (own DDP, ZeRO-1)",
+    "m4: Milestone 4 - KV cache, paged KV, continuous batching, chunked prefill",
+    "m5: Milestone 5 - Triton kernels",
+    "m6: Milestone 6 - speculative decoding + quantization",
+    "m7: Milestone 7 - tensor parallel",
+    "m8: Milestone 8 - SFT (chat template, loss masking)",
+    "m9: Milestone 9 - RL with GRPO (verifiable rewards, rollouts from the engine)",
+    "m10: Milestone 10 - benchmarks + roofline + writeup",
     "gpu: needs a CUDA GPU (skipped otherwise)",
     "multigpu: needs >= 2 CUDA GPUs",
     "real_weights: downloads real pretrained weights (set NANOSERVE_REAL_WEIGHTS=1)",

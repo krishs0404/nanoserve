@@ -1,4 +1,4 @@
-"""FlashAttention-2 forward in Triton. YOURS (M3).
+"""FlashAttention-2 forward in Triton. YOURS (M5).
 
 Hints:
     - Grid: (cdiv(T, BLOCK_M), B * H). Each program owns BLOCK_M query rows,
@@ -32,4 +32,4 @@ def flash_attention(
     sm_scale: float | None = None,
 ) -> torch.Tensor:
     """q: (B, H, T, Dh), k/v: (B, Hkv, T, Dh) -> (B, H, T, Dh). fp16/bf16, Dh in {64, 128}."""
-    raise NotImplementedError("M3: flash_attention (Triton)")
+    raise NotImplementedError("M5: flash_attention (Triton)")

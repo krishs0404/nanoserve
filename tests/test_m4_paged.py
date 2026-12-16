@@ -1,4 +1,4 @@
-"""Milestone 2.2: block allocator, slot mapping, paged KV pool, reference paged attention."""
+"""Milestone 4.2: block allocator, slot mapping, paged KV pool, reference paged attention."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-pytestmark = pytest.mark.m2
+pytestmark = pytest.mark.m4
 
 
 def test_allocator_basics():

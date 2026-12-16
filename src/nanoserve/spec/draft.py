@@ -1,4 +1,4 @@
-"""Draft-model proposer + speculative generation loop. YOURS (M4)."""
+"""Draft-model proposer + speculative generation loop. YOURS (M6)."""
 
 from __future__ import annotations
 
@@ -11,11 +11,11 @@ class DraftModelProposer:
     Remember to roll the draft cache back to the accepted length."""
 
     def __init__(self, draft_model, k: int = 4) -> None:
-        raise NotImplementedError("M4: DraftModelProposer.__init__")
+        raise NotImplementedError("M6: DraftModelProposer.__init__")
 
     def propose(self, token_ids: list[int]) -> tuple[list[int], torch.Tensor | None]:
         """Returns (draft tokens, their draft probs (k, V) or None for greedy)."""
-        raise NotImplementedError("M4: DraftModelProposer.propose")
+        raise NotImplementedError("M6: DraftModelProposer.propose")
 
 
 @torch.inference_mode()
@@ -36,4 +36,4 @@ def speculative_generate(
     Count the prefill as one target forward (it yields the first new token);
     each later target forward scores the k drafts + 1 and yields 1..k+1 tokens.
     """
-    raise NotImplementedError("M4: speculative_generate")
+    raise NotImplementedError("M6: speculative_generate")

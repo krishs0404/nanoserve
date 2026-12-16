@@ -1,4 +1,4 @@
-"""Milestone 5: tensor parallel. Runs on CPU with 2 gloo processes; NCCL test on 2 GPUs."""
+"""Milestone 7: tensor parallel. Runs on CPU with 2 gloo processes; NCCL test on 2 GPUs."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import torch.distributed as dist
 
 from dist_utils import run_distributed
 
-pytestmark = pytest.mark.m5
+pytestmark = pytest.mark.m7
 
 
 def _allreduce_worker(rank, world_size, numel, dtype):

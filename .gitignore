@@ -17,3 +17,4 @@ results/*.json
 !results/.gitkeep
 wandb/
 .DS_Store
+data/

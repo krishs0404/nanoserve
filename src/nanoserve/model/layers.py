@@ -28,7 +28,7 @@ class RMSNorm(nn.Module):
     Hints:
         - Compute in fp32 and cast back to the input dtype (HF does this; bf16
           parity depends on it).
-        - Milestone 3 replaces this with a fused Triton kernel
+        - Milestone 5 replaces this with a fused Triton kernel
           (``nanoserve.kernels.rmsnorm``); keep this version as the reference.
     """
 
@@ -94,7 +94,7 @@ class Attention(nn.Module):
         o_proj: Linear(H*Dh, D, bias=False)
 
     Milestone 1: causal attention over the T tokens passed in (no cache).
-    Milestone 2: when ``kv_cache`` is given, write this step's K/V into it and
+    Milestone 4: when ``kv_cache`` is given, write this step's K/V into it and
     attend over everything cached so far. ``kv_cache`` is the one hook for both paths;
     a suggested protocol (yours to change):
         - ``KVCache``: ``k_all, v_all = kv_cache.update(self.layer_idx, k, v, positions)``,
@@ -106,13 +106,13 @@ class Attention(nn.Module):
           slot mapping and runs paged attention (decode) or gather + offset-causal
           attention (prefill chunks).
     Read head counts from ``self.num_heads`` / ``self.num_kv_heads`` (set in __init__),
-    not from config: tensor parallel (M5) shrinks them per rank.
+    not from config: tensor parallel (M7) shrinks them per rank.
 
     Hints:
         - First version: ``torch.nn.functional.scaled_dot_product_attention``
           (with ``enable_gqa=True`` or repeat_interleave KV heads). Write the
           explicit softmax(QK^T/sqrt(d))V version too; you'll need it to
-          reason about FlashAttention in M3.
+          reason about FlashAttention in M5.
         - Causal mask with a cache: query i (absolute pos p_i) sees keys at
           positions <= p_i, which is NOT the square tril mask once T_q != T_k.
     """
@@ -136,7 +136,7 @@ class MLP(nn.Module):
     """SwiGLU feed-forward: down_proj(silu(gate_proj(x)) * up_proj(x)).
 
     Parameters: gate_proj (D->I), up_proj (D->I), down_proj (I->D), all bias=False.
-    Later (M3/M4): fuse gate+up into one matmul, quantize these weights.
+    Later (M5/M6): fuse gate+up into one matmul, quantize these weights.
     """
 
     def __init__(self, config: ModelConfig) -> None:

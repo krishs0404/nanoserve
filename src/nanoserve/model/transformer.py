@@ -35,7 +35,7 @@ class Transformer(nn.Module):
     ) -> torch.Tensor:
         """input_ids: (B, T) int64 -> logits (B, T, V) in fp32.
 
-        positions defaults to arange(T) broadcast over B. With a KV cache (M2)
+        positions defaults to arange(T) broadcast over B. With a KV cache (M4)
         the caller passes the absolute positions of these T tokens.
         """
         raise NotImplementedError("M1: Transformer.forward")

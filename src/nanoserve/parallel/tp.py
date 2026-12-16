@@ -1,4 +1,4 @@
-"""Tensor-parallel layers and model sharding. YOURS (M5).
+"""Tensor-parallel layers and model sharding. YOURS (M7).
 
 Megatron split for one block (world size W):
     attention: q/k/v_proj column-parallel (each rank owns H/W query heads and
@@ -20,7 +20,7 @@ class ColumnParallelLinear(nn.Module):
         self, in_features: int, out_features: int, bias: bool, rank: int, world_size: int
     ) -> None:
         super().__init__()
-        raise NotImplementedError("M5: ColumnParallelLinear")
+        raise NotImplementedError("M7: ColumnParallelLinear")
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         raise NotImplementedError
@@ -33,7 +33,7 @@ class RowParallelLinear(nn.Module):
         self, in_features: int, out_features: int, bias: bool, rank: int, world_size: int
     ) -> None:
         super().__init__()
-        raise NotImplementedError("M5: RowParallelLinear")
+        raise NotImplementedError("M7: RowParallelLinear")
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         raise NotImplementedError
@@ -46,4 +46,4 @@ def shard_model(model: nn.Module, rank: int, world_size: int) -> nn.Module:
     reads its head counts from module attributes (self.num_heads, self.num_kv_heads),
     which you divide by W here.
     """
-    raise NotImplementedError("M5: shard_model")
+    raise NotImplementedError("M7: shard_model")

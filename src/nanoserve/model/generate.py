@@ -29,8 +29,8 @@ def generate_cached(
     temperature: float = 0.0,
     eos_token_id: int | None = None,
 ) -> torch.Tensor:
-    """M2: prefill once, then decode one token per step using ``engine.kv_cache.KVCache``.
+    """M4: prefill once, then decode one token per step using ``engine.kv_cache.KVCache``.
 
     Must produce exactly the same greedy tokens as ``generate_naive``.
     """
-    raise NotImplementedError("M2: generate_cached")
+    raise NotImplementedError("M4: generate_cached")

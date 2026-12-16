@@ -1,4 +1,4 @@
-"""Collectives built from point-to-point send/recv. YOURS (M5)."""
+"""Collectives built from point-to-point send/recv. YOURS (M7)."""
 
 from __future__ import annotations
 
@@ -17,11 +17,11 @@ def ring_all_reduce(tensor: torch.Tensor, group: dist.ProcessGroup | None = None
     Must match ``dist.all_reduce`` exactly for integer tensors and to fp
     tolerance for floats; handle numel not divisible by world_size.
     """
-    raise NotImplementedError("M5: ring_all_reduce")
+    raise NotImplementedError("M7: ring_all_reduce")
 
 
 def all_gather_last_dim(
     tensor: torch.Tensor, group: dist.ProcessGroup | None = None
 ) -> torch.Tensor:
     """Concatenate each rank's tensor along the last dim (for vocab-parallel lm_head)."""
-    raise NotImplementedError("M5: all_gather_last_dim")
+    raise NotImplementedError("M7: all_gather_last_dim")

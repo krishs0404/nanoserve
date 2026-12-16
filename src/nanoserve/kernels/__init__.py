@@ -1,4 +1,4 @@
-"""Milestone 3: Triton kernels.
+"""Milestone 5: Triton kernels.
 
 Order: rmsnorm (warm-up, learn the Triton model) -> flash_attention (prefill)
 -> decode_attention (paged, split-K / flash-decoding).

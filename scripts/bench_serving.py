@@ -52,7 +52,7 @@ def arrival_times(n: int, rate: float | None, seed: int) -> list[float]:
 def run_nanoserve(args, prompts, out_lens, arrivals) -> list[RequestTiming]:
     """Drives LLMEngine.step() directly so arrivals can interleave with decoding.
 
-    TODO(M2/M6): this works once LLMEngine exposes per-request timings
+    TODO(M4/M10): this works once LLMEngine exposes per-request timings
     (Sequence.arrival_time / first_token_time / finish_time are already there).
     """
     import torch

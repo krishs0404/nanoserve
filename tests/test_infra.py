@@ -66,3 +66,34 @@ def test_metrics_summary():
     assert s.output_tok_per_s == pytest.approx(22.0)
     assert s.ttft_ms_p50 == pytest.approx(100.0)
     assert s.tpot_ms_p50 == pytest.approx(100.0)
+
+
+def test_training_presets():
+    from nanoserve.train.configs import PRESETS, count_params, model_config
+
+    assert set(PRESETS) >= {"tiny", "tinystories-30m", "125m"}
+    cfg = model_config("125m")
+    assert cfg.vocab_size % 128 == 0 and cfg.tie_word_embeddings
+    assert 115e6 < count_params(cfg) < 130e6
+    assert 20e6 < count_params(model_config("tinystories-30m")) < 35e6
+
+
+def test_char_tokenizer_roundtrip():
+    from nanoserve.train.tokenizer import CharTokenizer
+
+    tok = CharTokenizer()
+    s = "<|im_start|>user\nhé!<|im_end|>\n"
+    ids = tok.encode(s)
+    assert ids[0] == tok.convert_tokens_to_ids("<|im_start|>") and max(ids) < tok.vocab_size
+    assert tok.decode(ids) == s
+
+
+def test_arithmetic_dataset():
+    from nanoserve.posttrain.rewards import make_arithmetic_dataset
+
+    a = make_arithmetic_dataset(50, seed=1)
+    assert a == make_arithmetic_dataset(50, seed=1)
+    for ex in a:
+        expr = ex["question"].removeprefix("What is ").removesuffix("?")
+        assert str(eval(expr)) == ex["answer"]
+        assert ex["solution"].endswith(f"#### {ex['answer']}")

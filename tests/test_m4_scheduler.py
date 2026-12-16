@@ -1,4 +1,4 @@
-"""Milestone 2.3: continuous batching scheduler with chunked prefill and preemption.
+"""Milestone 4.3: continuous batching scheduler with chunked prefill and preemption.
 
 Contract used by these tests (and by your engine):
     out = sched.schedule()
@@ -14,7 +14,7 @@ import pytest
 
 from nanoserve.engine.request import SamplingParams, Sequence, SequenceStatus
 
-pytestmark = pytest.mark.m2
+pytestmark = pytest.mark.m4
 
 
 def make(cfg_kwargs=None):

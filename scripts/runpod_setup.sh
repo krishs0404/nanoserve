@@ -25,7 +25,7 @@ export UV_CACHE_DIR=/workspace/.cache/uv
 export HF_HOME=/workspace/.cache/huggingface
 RC
 
-uv sync --extra cu128 --extra hf
+uv sync --extra cu128 --extra hf --extra train
 
 uv run python - <<'PY'
 import torch
@@ -49,4 +49,4 @@ fi
 echo
 echo "next:"
 echo "  huggingface-cli login            # only needed for gated meta-llama/* models"
-echo "  uv run pytest -m 'm1 or m3' -v   # GPU tests now run"
+echo "  uv run pytest -m 'm1 or m5' -v   # GPU tests now run"
